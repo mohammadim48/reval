@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*
+*.log
+!/.env.example
+.ravaal/
+/.agents/
+/.vercel/
+*.tsbuildinfo
+*.pem

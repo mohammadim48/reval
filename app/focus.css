@@ -1,0 +1,457 @@
+body:has(.focus-dialog[open]) {
+  overflow: hidden;
+}
+.energy-head .focus-launch {
+  margin-inline: 14px auto;
+  background: #162442;
+  color: white;
+  padding: 7px 15px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px #12203a14;
+  transition: 0.24s;
+}
+.energy-head .focus-launch:hover {
+  background: #263c67;
+  transform: translateY(-2px);
+}
+.focus-launch span,
+.focus-dot {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid #ff998b;
+  background: radial-gradient(circle, #ff8975 34%, transparent 40%);
+  box-shadow: 0 0 0 3px #fa705011;
+  animation: signal 3s ease-in-out infinite;
+}
+@keyframes signal {
+  50% {
+    box-shadow: 0 0 0 5px #fa70502b;
+  }
+}
+.focus-dialog {
+  padding: 0;
+  border: none;
+  border-radius: 28px;
+  width: min(490px, 94vw);
+  max-height: 92dvh;
+  background: #fdfcfb;
+  animation: focus-in 0.38s cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+.focus-dialog::backdrop {
+  background: #0b152e88;
+  backdrop-filter: blur(8px);
+}
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.focus-setup {
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+  padding: 25px;
+  gap: 12px;
+}
+.focus-heading,
+.focus-top,
+.focus-top > span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.focus-heading button,
+.focus-top button {
+  margin-inline-start: auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #8883;
+  border-radius: 50%;
+}
+.focus-setup h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 6px 0 0;
+}
+.focus-setup p {
+  font-size: 14px;
+  margin: 0 0 7px;
+  color: #636573;
+}
+.focus-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+}
+.focus-option {
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e6e5e4;
+  transition: 0.2s;
+}
+.focus-option[data-selected="true"] {
+  border-color: #fa806e;
+  background: #fff3ee;
+}
+.focus-option button {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  padding: 15px 0;
+  text-align: right;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  gap: 11px;
+}
+.focus-option button:hover:not(:disabled) {
+  background: none;
+  color: #bd422e;
+}
+.focus-option button span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #d5d5da;
+  flex: none;
+  font-size: 13px;
+  text-align: center;
+  line-height: 24px;
+}
+.focus-option[data-selected="true"] button span {
+  color: white;
+  background: #dd4938;
+  border-color: transparent;
+  animation: focus-in 0.3s;
+}
+.focus-option small,
+.focus-option label {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #5a6070;
+  flex: none;
+  margin: 0;
+  min-width: 0;
+}
+.focus-option input,
+.focus-prompt input {
+  width: 68px;
+  min-width: 0;
+  height: 36px;
+  padding: 4px;
+  text-align: center;
+  direction: ltr;
+  margin: 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.focus-dialog .focus-cta {
+  flex: none;
+  width: 100%;
+  height: 52px;
+  font-weight: 700;
+  color: white;
+  background: #192133;
+  border-radius: 16px;
+  margin-top: 8px;
+  transition: 0.2s;
+}
+.focus-dialog .focus-cta:hover:not(:disabled) {
+  background: #303e56;
+  transform: translateY(-2px);
+}
+.play {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent currentColor;
+}
+.pause {
+  width: 11px;
+  height: 14px;
+  border-inline: 4px solid currentColor;
+}
+.focus-dialog.immersive {
+  margin: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  color: #f8fafc;
+  background: #080e1d;
+  animation: none;
+}
+.focus-room {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 88px 20px 36px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #152344, transparent 58%),
+    radial-gradient(ellipse at 0% 100%, #1d2142, transparent 44%),
+    radial-gradient(ellipse at 95% 15%, #24203c, transparent 45%);
+}
+.focus-room:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#d2e3ff35 0.75px, transparent 1px) 50% 50% / 24px
+    24px;
+  mask-image: radial-gradient(ellipse, transparent 30%, #000 85%);
+}
+.focus-top {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  left: 5%;
+  right: 5%;
+  height: 42px;
+}
+.focus-top small {
+  color: #c3cee4;
+  border-inline-start: 1px solid #ffffff30;
+  padding-inline-start: 12px;
+}
+.focus-room button:hover:not(:disabled) {
+  background: #ffffff1a;
+}
+.focus-stage {
+  text-align: center;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  animation: focus-in 0.65s ease-out;
+}
+.focus-room h2 {
+  color: inherit;
+  font-size: clamp(20px, 3vw, 30px);
+  max-width: min(660px, 88vw);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  margin: 0;
+  outline: none;
+}
+.focus-stage h2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.focus-orbit {
+  width: min(101vw, 66dvh, 630px);
+  aspect-ratio: 1;
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.focus-orbit canvas,
+.orbit-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.focus-orbit canvas {
+  filter: drop-shadow(0 0 7px #89a9ff90);
+  animation: orbit-in 1.1s cubic-bezier(0.12, 0.66, 0.29, 1);
+}
+@keyframes orbit-in {
+  from {
+    transform: rotate(-30deg) scale(0.65);
+    opacity: 0;
+  }
+}
+.focus-orbit:before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 20%, #213359, #101934 65%, #211f40);
+  box-shadow:
+    0 0 90px #5984ff45,
+    inset 0 0 40px #718dff20;
+}
+.focus-face {
+  position: relative;
+  text-align: center;
+}
+.focus-face > span {
+  color: #b6c3e1;
+  font-size: clamp(11px, 3cqw, 16px);
+}
+.focus-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.6cqw;
+  font-weight: 550;
+  line-height: 1.25;
+  color: #fff;
+  overflow: hidden;
+}
+.focus-clock.long {
+  font-size: 8.7cqw;
+}
+.focus-clock span {
+  width: 0.61em;
+  animation: digit 0.32s ease-out;
+}
+.focus-clock span:nth-child(3n) {
+  width: 0.3em;
+  color: #ffad9d;
+}
+@keyframes digit {
+  from {
+    opacity: 0.15;
+    transform: translateY(-36%);
+    filter: blur(4px);
+  }
+}
+.focus-controls {
+  display: flex;
+  gap: 14px;
+}
+.focus-controls button,
+.focus-prompt button {
+  min-height: 48px;
+  border-radius: 32px;
+  padding: 0 24px;
+  transition: 0.2s;
+}
+.focus-controls button {
+  border: 1px solid #ffffff40;
+  background: #ffffff0b;
+}
+.focus-controls button:first-child,
+.focus-room .focus-cta {
+  color: #111b2b;
+  background: #ff9482;
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 6px 32px #ff725820;
+}
+.focus-room .focus-cta:hover:not(:disabled),
+.focus-controls button:first-child:hover:not(:disabled) {
+  background: #ffb19f;
+}
+.focus-prompt {
+  width: min(100%, 390px);
+  text-align: center;
+  animation: focus-in 0.45s ease-out;
+}
+.focus-prompt small,
+.focus-prompt p {
+  color: #ccd6ed;
+  overflow-wrap: anywhere;
+}
+.focus-prompt h2 {
+  margin: 12px 0 16px;
+}
+.focus-prompt button {
+  width: 100%;
+  margin-top: 10px;
+}
+.focus-emblem {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 38px;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #91ddff, #695ad0 54%, #ff9983);
+  box-shadow:
+    0 0 0 12px #ffffff08,
+    0 0 0 25px #ffffff06,
+    0 0 75px #8785ff66;
+  animation: focus-in 0.6s;
+}
+.focus-presets {
+  display: flex;
+  gap: 7px;
+  direction: ltr;
+}
+.focus-presets button {
+  padding: 0;
+  background: #ffffff0f;
+  border: 1px solid #ffffff20;
+}
+.focus-presets [aria-pressed="true"] {
+  border-color: #ff9482;
+  color: #ffb4a1;
+}
+.focus-prompt label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px auto;
+}
+.focus-prompt input {
+  background: #ffffff0a;
+  color: white;
+  border: 1px solid #ffffff47;
+}
+@media (max-width: 600px) {
+  .energy-head {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+  .energy-head .focus-launch {
+    margin-inline: auto 0;
+    font-size: 13px;
+  }
+  .energy-head .energy-summary {
+    width: 100%;
+  }
+  .focus-setup {
+    padding: 19px;
+  }
+  .focus-orbit {
+    margin: 18px 0;
+    width: min(105vw, 60dvh);
+  }
+  .focus-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .focus-controls button {
+    font-size: 14px;
+    padding: 0 19px;
+  }
+  .focus-room {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-dialog,
+  .focus-dialog *,
+  .focus-launch span {
+    animation: none !important;
+    transition: none !important;
+  }
+}

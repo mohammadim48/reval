@@ -1,0 +1,131 @@
+@font-face {
+  font-family: Vazir;
+  src: url(/vazir.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --text: #1c2a40;
+  --muted: #637185;
+  --edge: #e7ebf1;
+  --blue: #245fdc;
+  --light: #eaf1ff;
+  --rail: 248px;
+}
+body {
+  font:
+    16px/1.75 Vazir,
+    Tahoma,
+    sans-serif;
+  color: var(--text);
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  border-radius: 9px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  background: #f2f5f9;
+}
+:focus-visible {
+  outline: 3px solid #8db0ff;
+  outline-offset: 2px;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 25px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 17px;
+}
+.muted,
+small,
+.note {
+  color: var(--muted);
+  font-size: 14px;
+}
+dialog {
+  max-width: min(94vw, 490px);
+  width: 100%;
+  border: 1px solid var(--edge);
+  padding: 24px;
+  color: inherit;
+  border-radius: 20px;
+  box-shadow: 0 18px 72px #12254b22;
+}
+dialog::backdrop {
+  background: #17284155;
+}
+form {
+  margin: 0;
+}
+label {
+  display: block;
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  min-width: 120px;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d8dfe9;
+  border-radius: 9px;
+  background: white;
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  min-width: 0;
+}
+textarea {
+  resize: vertical;
+  min-height: 95px;
+}
+@media (max-width: 630px) {
+  h2 {
+    font-size: 18px;
+  }
+  dialog {
+    padding: 16px;
+  }
+}

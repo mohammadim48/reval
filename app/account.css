@@ -1,0 +1,97 @@
+.boot {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  color: #656569;
+}
+.account-link {
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  min-height: 38px;
+  min-width: 36px;
+  padding: 4px 10px;
+}
+.account-link i {
+  width: 7px;
+  height: 7px;
+  background: #d94b32;
+  border-radius: 50%;
+}
+.account-link i[data-status="saved"] {
+  background: #369275;
+}
+.account-link i[data-status="saving"] {
+  background: #dca235;
+}
+.account p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.account [role="alert"] {
+  color: var(--hot);
+}
+.account section {
+  background: var(--wash);
+  padding: 16px;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+.account form {
+  margin-top: 20px;
+}
+@media (max-width: 1030px) {
+  .account-link span {
+    display: none;
+  }
+  .account-link i {
+    position: absolute;
+    inset: 5px 4px auto auto;
+  }
+}
+@media (max-width: 440px) {
+  .shell .utilities {
+    gap: 0;
+  }
+  .shell .utilities .icon,
+  .account-link {
+    padding: 0;
+    min-width: 30px;
+    width: 30px;
+  }
+  .shell header {
+    gap: 5px;
+  }
+  .shell .brand {
+    font-size: 21px;
+    gap: 3px;
+  }
+}
+@media (max-width: 360px) {
+  .shell header .primary {
+    padding: 6px 8px;
+  }
+  .shell header .primary svg {
+    display: none;
+  }
+  .shell .brand svg {
+    width: 25px;
+  }
+  .shell .utilities .icon,
+  .account-link {
+    min-width: 27px;
+    width: 27px;
+  }
+}
+
+.sync-warning {
+  width: var(--frame);
+  margin: 0 auto 8px;
+  padding: 10px 14px;
+  background: var(--tint);
+  color: var(--hot);
+  font-size: 14px;
+  border-radius: 14px;
+}

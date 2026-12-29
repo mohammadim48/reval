@@ -1,0 +1,116 @@
+.shell header .utilities {
+  margin-inline-start: 0;
+  gap: 0;
+}
+.shell header .account-link {
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--ink) 52%, transparent);
+  color: var(--ink);
+  gap: 7px;
+}
+.shell header .account-link:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--ink);
+}
+.shell header .primary {
+  background: #f95c4b;
+  color: white;
+  border-radius: 999px;
+  font-weight: 750;
+}
+.shell header .primary:hover:not(:disabled) {
+  background: #f95c4b;
+  color: white;
+  box-shadow: none;
+  transform: none;
+}
+@media (min-width: 741px) {
+  .shell header,
+  .shell header nav {
+    gap: 10px;
+  }
+  .shell header nav {
+    margin-inline-start: auto;
+  }
+  .shell header nav button,
+  .shell header .account-link,
+  .shell header .primary {
+    min-height: 48px;
+    padding: 0 19px;
+    font-size: 13.5px;
+    position: relative;
+  }
+  .shell header nav button {
+    border-radius: 16px;
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .shell header nav button:hover:not(:disabled) {
+    background: var(--hover);
+  }
+  .shell header nav button.active,
+  .shell header nav button.active:hover:not(:disabled) {
+    background: var(--button);
+    color: var(--inverse);
+  }
+  .shell header nav svg,
+  .shell header .primary svg {
+    display: none;
+  }
+  .shell header .primary {
+    padding-inline: 25px;
+  }
+  .shell header .account-link {
+    padding-inline: 11px 16px;
+  }
+  .shell header .portrait {
+    width: 26px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1030px) {
+  .shell header,
+  .shell header nav {
+    gap: 7px;
+  }
+  .shell header nav button,
+  .shell header .primary {
+    padding-inline: 12px;
+    min-height: 42px;
+  }
+  .shell header .account-link {
+    width: 42px;
+    min-height: 42px;
+    padding: 0;
+  }
+}
+@media (max-width: 740px) {
+  .shell header .account-link {
+    margin-inline-start: auto;
+    min-width: 36px;
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+  .shell header .portrait {
+    width: 26px;
+  }
+}
+
+@media (min-width: 741px) and (prefers-reduced-motion: no-preference) {
+  .shell header :is(nav button, .primary) {
+    isolation: isolate;
+    overflow: visible;
+    transition: transform 0.2s ease;
+  }
+  .shell header :is(nav button, .primary)[data-soft] {
+    background: transparent !important;
+  }
+  .shell header [data-soft] .edge-lens {
+    pointer-events: none;
+    position: absolute;
+    inset: -26px;
+    z-index: -1;
+    max-width: none;
+    display: block;
+  }
+}
