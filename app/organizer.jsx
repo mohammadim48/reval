@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { add, week, fa, num, plan, record, task, keep } from "./planner";
+import { add, week, fa, num, plan } from "./planner";
 import {
   colors,
   marks,
@@ -12,8 +12,6 @@ import {
   ranks,
 } from "./organize";
 import { Icon, Button, Rows } from "./views";
-import { profileOf } from "./profile-data";
-import { Avatar } from "./avatar";
 import { Grip } from "./grip";
 const compact = (d) => fa(d, { day: "numeric", month: "long" });
 const weekdays = [
@@ -223,8 +221,8 @@ export function Calendar({ ctx }) {
         </div>
       )}
       <p className="drag-tip">
-        <Icon n="grip" s={16} /> دستهٔ کنار کار را بکش تا روز یا اولویتش را تغییر
-        بدهی.
+        <Icon n="grip" s={16} /> دستهٔ کنار کار را بکش تا روز یا اولویتش را
+        تغییر بدهی.
       </p>
       <Rows list={active(day)} ctx={ctx} />
     </>
@@ -350,10 +348,9 @@ function Search({ ctx, close }) {
 }
 
 export function Panels({ ctx, box, close }) {
-  const { db, update, setProject, today, setFilter } = ctx;
+  const { db, update, setProject, setFilter } = ctx;
   const dialog = useRef();
-  const welcome = box.mode === "welcome",
-    p = db.projects?.find((x) => x.id === box.projectId);
+  const p = db.projects?.find((x) => x.id === box.projectId);
   const [icon, choose] = useState(p?.icon || marks[0]),
     [color, paint] = useState(p?.color || colors[0]);
   const [error, setError] = useState("");
@@ -362,40 +359,22 @@ export function Panels({ ctx, box, close }) {
     el.showModal();
     return () => el.close();
   }, []);
-  function cancel() {
-    if (welcome) {
-      db.onboarded = true;
-      update();
-    }
-    close();
-  }
   function save(event) {
     event.preventDefault();
     const form = Object.fromEntries(new FormData(event.currentTarget));
-    if (welcome) {
-      db.onboarded = true;
-      db.name = form.name.trim();
-      db.profile = { ...profileOf(db), goal: Number(form.goal) };
-      if (form.first.trim()) {
-        const t = task({ title: form.first.trim(), cat: "general" });
-        record(db, today).t.push(t);
-        if (db.days[today].energy < 50) keep(db.days[today], t.id);
-      }
-    } else {
-      const title = form.title.trim();
-      if (
-        !title ||
-        db.projects?.some(
-          (x) => x.id !== p?.id && normalized(x.title) === normalized(title),
-        )
+    const title = form.title.trim();
+    if (
+      !title ||
+      db.projects?.some(
+        (x) => x.id !== p?.id && normalized(x.title) === normalized(title),
       )
-        return setError("یک نام غیرتکراری برای پروژه بنویس.");
-      const item = { id: p?.id || crypto.randomUUID(), title, color, icon };
-      if (p) Object.assign(p, item);
-      else (db.projects ??= []).push(item);
-      setProject(item.id);
-      setFilter(0);
-    }
+    )
+      return setError("یک نام غیرتکراری برای پروژه بنویس.");
+    const item = { id: p?.id || crypto.randomUUID(), title, color, icon };
+    if (p) Object.assign(p, item);
+    else (db.projects ??= []).push(item);
+    setProject(item.id);
+    setFilter(0);
     update();
     close();
   }
@@ -410,130 +389,82 @@ export function Panels({ ctx, box, close }) {
     <dialog
       className={"org-dialog " + box.mode}
       ref={dialog}
-      onCancel={cancel}
-      aria-label={
-        welcome ? "خوش‌آمدگویی" : box.mode === "search" ? "جست‌وجو" : "پروژه"
-      }
+      onCancel={close}
+      aria-label={box.mode === "search" ? "جست‌وجو" : "پروژه"}
     >
       {box.mode === "search" ? (
         <Search ctx={ctx} close={close} />
       ) : (
         <form onSubmit={save}>
-          {welcome ? (
-            <>
-              <div className="hello-art">
-                <Avatar value={profileOf(db).avatar} />
-                <strong>
-                  به روال خوش اومدی<span>.</span>
-                </strong>
-              </div>
-              <p>
-                دوست داری چطور شروع کنی؟ بعداً می‌تونی این تنظیمات رو تغییر بدی.
-              </p>
-              <div className="line">
-                <label>
-                  نام نمایشی
-                  <input
-                    name="name"
-                    placeholder="اختیاری"
-                    maxLength={18}
-                    defaultValue={db.name}
-                  />
-                </label>
-                <label>
-                  هدف تمرکز (دقیقه)
-                  <input
-                    name="goal"
-                    required
-                    type="number"
-                    min={1}
-                    max={1440}
-                    defaultValue={profileOf(db).goal}
-                  />
-                </label>
-              </div>
-              <label>
-                اولین کار امروز
-                <input
-                  name="first"
-                  maxLength={250}
-                  placeholder="مثلاً ۲۰ دقیقه مطالعه (اختیاری)"
-                />
-              </label>
-            </>
-          ) : (
-            <>
-              <div className="line">
-                <Badge p={{ icon, color }} />
-                <h2>{p ? "ویرایش پروژه" : "پروژهٔ جدید"}</h2>
-                <span className="push" />
-                <Button n="x" label="بستن" click={close} />
-              </div>
-              <label>
-                نام پروژه
-                <input
-                  required
-                  autoFocus
-                  name="title"
-                  defaultValue={p?.title}
-                  maxLength={48}
-                  placeholder="مثلاً یادگیری زبان"
-                />
-              </label>
-              <fieldset>
-                <legend>رنگ پروژه</legend>
-                {colors.map((c, i) => (
-                  <button
-                    type="button"
-                    key={c}
-                    aria-label={
-                      ["مرجانی", "بنفش", "سبز", "آبی", "نارنجی", "صورتی"][i]
-                    }
-                    aria-pressed={color === c}
-                    style={{ background: c }}
-                    onClick={() => paint(c)}
-                  >
-                    {color === c && <Icon n="check" />}
-                  </button>
-                ))}
-              </fieldset>
-              <fieldset>
-                <legend>نشانه</legend>
-                {marks.map((n, i) => (
-                  <button
-                    type="button"
-                    key={n}
-                    aria-label={
-                      [
-                        "پروژه",
-                        "کتاب",
-                        "هدف",
-                        "سلامت",
-                        "نوشتن",
-                        "خورشید",
-                        "پرچم",
-                        "دفتر",
-                      ][i]
-                    }
-                    aria-pressed={icon === n}
-                    onClick={() => choose(n)}
-                  >
-                    <Icon n={n} />
-                  </button>
-                ))}
-              </fieldset>
-              {error && <p role="alert">{error}</p>}
-            </>
-          )}
+          <>
+            <div className="line">
+              <Badge p={{ icon, color }} />
+              <h2>{p ? "ویرایش پروژه" : "پروژهٔ جدید"}</h2>
+              <span className="push" />
+              <Button n="x" label="بستن" click={close} />
+            </div>
+            <label>
+              نام پروژه
+              <input
+                required
+                autoFocus
+                name="title"
+                defaultValue={p?.title}
+                maxLength={48}
+                placeholder="مثلاً یادگیری زبان"
+              />
+            </label>
+            <fieldset>
+              <legend>رنگ پروژه</legend>
+              {colors.map((c, i) => (
+                <button
+                  type="button"
+                  key={c}
+                  aria-label={
+                    ["مرجانی", "بنفش", "سبز", "آبی", "نارنجی", "صورتی"][i]
+                  }
+                  aria-pressed={color === c}
+                  style={{ background: c }}
+                  onClick={() => paint(c)}
+                >
+                  {color === c && <Icon n="check" />}
+                </button>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>نشانه</legend>
+              {marks.map((n, i) => (
+                <button
+                  type="button"
+                  key={n}
+                  aria-label={
+                    [
+                      "پروژه",
+                      "کتاب",
+                      "هدف",
+                      "سلامت",
+                      "نوشتن",
+                      "خورشید",
+                      "پرچم",
+                      "دفتر",
+                    ][i]
+                  }
+                  aria-pressed={icon === n}
+                  onClick={() => choose(n)}
+                >
+                  <Icon n={n} />
+                </button>
+              ))}
+            </fieldset>
+            {error && <p role="alert">{error}</p>}
+          </>
           <div className="line actions">
             {p && <Button n="trash-2" label="حذف پروژه" click={discard} />}
             <span className="push" />
-            <button type="button" className="quiet" onClick={cancel}>
-              {welcome ? "فعلاً رد شو" : "انصراف"}
+            <button type="button" className="quiet" onClick={close}>
+              انصراف
             </button>
-            <button className="primary">
-              {welcome ? "شروع کنیم" : p ? "ذخیره" : "ساخت پروژه"}
-            </button>
+            <button className="primary">{p ? "ذخیره" : "ساخت پروژه"}</button>
           </div>
         </form>
       )}

@@ -1,6 +1,5 @@
 .shell .org-heading,
-.cal-bar,
-.hello-art {
+.cal-bar {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -10,16 +9,14 @@
   justify-content: space-between;
   margin: 42px 0 28px;
 }
-.shell .org-heading h1,
-.hello-art strong {
+.shell .org-heading h1 {
   font-size: clamp(32px, 4.5vw, 60px);
   line-height: 1.4;
   font-weight: 900;
   letter-spacing: -1.5px;
   margin: 0;
 }
-.org-heading h1 span,
-.hello-art strong span {
+.org-heading h1 span {
   color: var(--accent);
 }
 .org-heading em,
@@ -225,21 +222,6 @@
   background:
     radial-gradient(circle at top left, var(--flare), transparent 45%),
     var(--paper);
-}
-.hello-art {
-  flex-direction: column;
-  gap: 12px;
-  padding: 8px 0;
-}
-.hello-art .portrait {
-  width: 92px;
-  transform: rotate(-9deg);
-}
-.hello-art strong {
-  font-size: clamp(23px, 5vw, 32px);
-}
-.org-dialog.welcome p {
-  text-align: center;
 }
 .org-dialog fieldset {
   border: 0;

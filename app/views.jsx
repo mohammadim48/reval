@@ -1,3 +1,4 @@
+import { weekResult } from "./intro";
 import { Grip } from "./grip";
 import { Clock } from "./chrome";
 import Stack from "./stack";
@@ -473,6 +474,7 @@ export function Report({ ctx: { db, day, today, setDay } }) {
       num(Math.round(history.reduce((total, t) => total + t.seconds, 0) / 60)),
     ];
   }
+  const result = weekResult(db, today);
   const curr = stats(day),
     prev = stats(add(day, -7));
   return (
@@ -481,6 +483,21 @@ export function Report({ ctx: { db, day, today, setDay } }) {
         <span className="eyebrow">{curr[0]} کار انجام‌شده</span>
         <h1>گزارش هفتگی</h1>
       </div>
+      {result && (
+        <aside className="first-week">
+          <strong>هفتهٔ اولت در روال</strong>
+          <p>
+            از {num(result.target)} دقیقه‌ای که برای هفتهٔ اول در نظر گرفتی،{" "}
+            {num(result.minutes)} دقیقه تمرکز ثبت کردی.
+          </p>
+          <progress
+            aria-label="پیشرفت هفتهٔ اول"
+            max="100"
+            value={Math.min(100, result.percent)}
+          />{" "}
+          {num(result.percent)}٪
+        </aside>
+      )}
       <div className="line range">
         <Button
           n="chevron-right"

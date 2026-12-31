@@ -14,6 +14,8 @@ import "./header.css";
 import Modal from "./modal";
 import Focus from "./focus";
 import "./focus.css";
+import Intro from "./intro-flow";
+import { applyIntro } from "./intro";
 function reminders(db, d, alert, owner) {
   const prefs = db.reminders;
   const time = new Date().toLocaleTimeString("en-GB", {
@@ -74,6 +76,8 @@ export default function Page() {
   const [project, setProject] = useState(""),
     [drag, setDrag] = useState(null);
   useEffect(() => {
+    if (box?.mode === "welcome" && data && (data.onboarded || hasWork(data)))
+      setBox(null);
     if (!data || box || data.focus || !today) return;
     if (!data.onboarded && !hasWork(data) && !data.name && !cloud.user) {
       setBox({ mode: "welcome" });
@@ -188,6 +192,30 @@ export default function Page() {
       indexed: page === "projects",
       projectId: entry?.projectId,
     });
+  }
+  const isNew = !db.onboarded && !hasWork(db);
+  if (
+    !db.focus &&
+    isNew &&
+    (box?.mode === "welcome" || (!box && !cloud.user && !db.name))
+  ) {
+    return (
+      <Intro
+        owner={cloud.user?.id || "guest"}
+        name={db.name || cloud.user?.name || ""}
+        login={cloud.user ? null : () => open("account")}
+        finish={(draft) => {
+          applyIntro(db, today, draft);
+          update();
+          setBox(null);
+          go("today");
+          if (draft)
+            setNotice(
+              "به روال خودت خوش اومدی" + (db.name ? "، " + db.name : "") + "!",
+            );
+        }}
+      />
+    );
   }
   const inbox = Priority.plan(db, today, today, true);
   const count = inbox.filter((e) => !e.task.done).length;
@@ -308,7 +336,7 @@ export default function Page() {
           />
         )}
         {drag && <DropTray ctx={ctx} />}
-        {["welcome", "project", "search"].includes(box?.mode) && !db.focus && (
+        {["project", "search"].includes(box?.mode) && !db.focus && (
           <Panels
             key={box.mode}
             box={box}
